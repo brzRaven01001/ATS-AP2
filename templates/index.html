@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>GeekStore</title></head>
+<body>
+    <h1>GeekStore</h1>
+    <input type="text" id="produto_id" value="1">
+    <button id="comprar" onclick="comprarProduto()">Comprar</button>
+    <div id="mensagem_sucesso"></div>
+
+    <script>
+        function comprarProduto() {
+            const produtoId = document.getElementById('produto_id').value;
+            fetch('/comprar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ produto_id: parseInt(produtoId) })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('mensagem_sucesso').innerText = data.mensagem;
+            });
+        }
+    </script>
+</body>
+</html>

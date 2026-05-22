@@ -1,0 +1,13 @@
+test_name: Validar contrato de GET produtos
+
+stages:
+  - name: Buscar produtos retorna 200 e chaves corretas
+    request:
+      url: http://localhost:5000/produtos
+      method: GET
+    response:
+      status_code: 200
+      body:
+        - id: 1
+          nome: "Camiseta Geek"
+          estoque: 10
